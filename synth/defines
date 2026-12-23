@@ -1,0 +1,42 @@
+// Preprocessor defines of the TRX64U build of jtcps2. One per line, NAME or NAME=VALUE. Read by
+// scripts/s1.sh (the build's cps_defs) and scripts/s9.sh, s12.sh (verilator -D). Derived from cores/cps2/cfg/macros.def
+// (+ cps1 common.def) for the [mist] section; deviations are commented.
+CPS2
+CORENAME=JTCPS2
+JTFRAME_DIAL
+JTFRAME_DIAL_EMUSENS=128
+JTFRAME_OSD_VOL
+// clocks. Upstream also sets JTFRAME_SDRAM96 (clk = 96 MHz SDRAM clock, video+RAM glue on clk, CPU/sound on
+// clk48). TRX: clk = clk48 = 48 MHz, so JTFRAME_SDRAM96 is NOT defined; clk96 runs the QSound DSP and its sample cache only
+JTFRAME_CLK48
+// JTFRAME_MCLK = frequency of `clk` in Hz (jtframe sets it from the target: 96e6 with SDRAM96, else 48e6)
+JTFRAME_MCLK=48000000
+JTFRAME_VERTICAL
+JTFRAME_COLORW=8
+JTFRAME_WIDTH=384
+JTFRAME_HEIGHT=224
+JTFRAME_PXLCLK=8
+JTFRAME_HEADER=64
+JTFRAME_BA0_AUTOPRECH=1
+JTFRAME_BA0_LEN=64
+JTFRAME_BA2_LEN=64
+JTFRAME_BA3_LEN=64
+JTFRAME_BUTTONS=6
+JTFRAME_NOMULTIWAY
+JTFRAME_STEREO
+JTFRAME_IOCTL_RD=128
+JTFRAME_DIPBASE=16
+// [mist|sidi]-like memory: all RAM in DDR2, no ROM cache lane inside the game
+JTFRAME_MEMGEN
+CPS_OBJ_LATCH=0
+// no MISTER (turbo.vh then reads status[5]); no CPS_VRAM; no ROMCACHE; no CPS1/CPS15
+// simulation-only code (initial values) is useful for the lint run only: not defined for synthesis
+// switches of patches/cps2-trx.patch; without them the files behave as upstream (the first three are the CPS-1 core's, board tested there)
+JTCPS1_PAL_6CLK
+JTCPS1_DMA_PRELOAD
+JTCPS1_DMA_EARLY
+// the DSP16 at 96 MHz with one step every 3 clocks, and the sample period that makes up for late DDR2 answers
+JTDSP16_PH3
+JTCPS15_CREDIT
+// the scroll line buffer is chosen when it is read, not 89 dots earlier (found here with the full-machine sim; the CPS-1 core has the same upstream code)
+JTCPS1_SCR_LATE

@@ -1,0 +1,19 @@
+Capcom CPS-2 core for TRX64U-MultiCore: licences of the parts.
+
+No game data is in this repository or in a release: no program, graphics or sound ROM, no decryption key, no QSound program (dl-1425.bin), no EEPROM contents, no MRA-assembled .rom,
+no MRA. The user supplies the games.
+
+This repository does NOT contain the upstream machine sources. The build scripts fetch jotego/jtcores (and jteeprom) at the pinned commits; patches/cps2-trx.patch changes nine of their
+files and is offered under the terms of the files it changes.
+
+Licences as the files state them
+
+  Part (in the built core)                               Licence
+  jtcps2, jtcps1, jtcps15, jtframe modules               GPL-3.0-or-later (Jose Tejada)
+  jtdsp16, jteeprom                                      GPL-3.0-or-later (Jose Tejada)
+  fx68k                                                  GPL-3.0 (Jorge Cwik; LICENSE of the module)
+  T80 (jtframe hdl/cpu/t80)                              BSD-style notice (Daniel Wallner, MikeJ, Sorgelig)
+  TRX64U-MultiCore host and copied patterns              GPL-3.0-or-later (Alex Damhuis)
+  this repository's files                                as their SPDX line says; without one: GPL-3.0-or-later (LICENSE)
+
+Rights holders who see a problem with any part listed here: please open an issue, and we remove the part concerned.

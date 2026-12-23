@@ -1,0 +1,17 @@
+*.rom
+*.zip
+*.7z
+*.mra
+*.key
+*.sav
+*.bin
+*.dcp
+*.bit
+*.cfw
+*.cor
+*.ppm
+*.png
+*.mem
+pal_lut.hex
+obj_dir/
+synth/lint.log
