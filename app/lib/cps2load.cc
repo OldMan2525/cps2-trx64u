@@ -116,18 +116,6 @@ static bool put(CoreIo *io, uint32_t off, const uint8_t *data, uint32_t n16, cha
     return verify(io, off, data, n16, msg, msglen);
 }
 
-static uint32_t crc32_of(const uint8_t *p, uint32_t n)
-{
-    uint32_t c = ~0u;
-    while (n--) {
-        c ^= *p++;
-        for (int i = 0; i < 8; i++) {
-            c = c >> 1 ^ (c & 1 ? 0xEDB88320u : 0);
-        }
-    }
-    return ~c;
-}
-
 int cps_load(CoreCtx *c, const char *path, CpsPlan *plan, char *msg, int msglen, uint32_t *ms)
 {
     CoreIo *io = c->io;
@@ -157,7 +145,6 @@ int cps_load(CoreCtx *c, const char *path, CpsPlan *plan, char *msg, int msglen,
                 plan->fw_sum = (uint16_t)(plan->fw_sum + g_chunk[i]);
                 blank = blank && g_chunk[i] == g_chunk[0];
             }
-            plan->fw_known = crc32_of(g_chunk, CPS_FW_BYTES) == CPS_FW_CRC;
             if (blank) {
                 snprintf(msg, msglen, "CPS-2 FATAL: the QSound program in the .rom is empty: make it again with qsound.zip (dl-1425.bin) beside the game's zip");
                 rc = 1;

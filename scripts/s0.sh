@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fetches the upstream sources: jotego/jtcores at the pinned commit into ~/jtcores (shallow, sparse; + the submodules fx68k jtdsp16, + jteeprom), over SSH. A checkout made for the
-# CPS-1 core is extended by the two directories the CPS-2 needs. This repository is cloned as ~/cps2-plan.
+# CPS-1 core is extended by the two directories the CPS-2 needs. Runs on the VM (host `multicore`, user `rix`); this repo is cloned there as ~/cps2-plan.
 #   bash ~/cps2-plan/scripts/s0.sh
 # Idempotent: skips what is there. Never fetches a ROM.
 set -euo pipefail

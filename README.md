@@ -5,7 +5,7 @@ The Capcom CP System II arcade board (Super Street Fighter II Turbo, Street Figh
 layers, up to 32 MB of sprite graphics. The machine is [jotego's jtcps2](https://github.com/jotego/jtcores) (`cores/cps2`). It is a large (flat) core: host and core are one bitstream.
 Credits: [CREDITS.md](CREDITS.md).
 
-**Status: experimental, core id `cps2`, release v0.3.6 for host 0.3.6. Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices. It is the only game tested so
+**Status: experimental, core id `cps2`, release v0.3.7 for host 0.3.7. Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
 far; other games should load, but have not been tried.**
 
 ## Make a .rom (you supply the game)
@@ -38,7 +38,8 @@ level; joystick ports; pad map.
 settings" starts the game with its defaults.
 
 ## Known limits
-- Super Street Fighter II Turbo: no sound during the title sequence in our test. It may be the game's own demo sound setting (test menu); being looked at.
+- Super Street Fighter II Turbo is silent in the title sequence while its own DEMO SOUND setting is OFF. To turn it on: Test switch On, 3 SYSTEM CONFIGURATION, DEMO SOUND ON, then EXIT
+  with Start (this saves it).
 - The game runs at the board's 59.64 Hz and the output at 60 Hz (or 50 Hz): every few seconds a frame is shown twice.
 - More than about 84 sprite tiles on one line: the last ones are not drawn.
 - The spinners of Eco Fighters and Puzz Loop 2 are not connected. Vertical games are not rotated.

@@ -34,7 +34,6 @@ struct CpsState {
     uint8_t nv_last[CPS_NV_BYTES];      // the last look
     bool nv_failed;                     // the last write of the file failed: said once, tried again
     uint32_t nv_ms;
-    char warn[120];                     // said once the game runs
 };
 
 static CpsState *cps_state(CoreCtx *c)
@@ -255,11 +254,6 @@ static int op_service(CoreCtx *c, const OpArgs &, OpOut &o)
         return OPE_OK;
     }
     st->nv_ms = now;
-    if (st->warn[0]) {
-        snprintf(c->notice, sizeof(c->notice), "%s", st->warn);
-        c->notice_pending = true;
-        st->warn[0] = 0;
-    }
     uint8_t before[CPS_NV_BYTES];
     memcpy(before, st->nv_last, CPS_NV_BYTES);
     if (nv_changed(c) && !memcmp(before, st->nv_last, CPS_NV_BYTES)) {
@@ -313,12 +307,8 @@ static int run_file(CoreCtx *c, const char *path, char *msg, int msglen)
     c->program_loaded = true;
     nv_paths(c);
     st->nv_ms = c->io->now_ms();
-    st->warn[0] = 0;
-    if (!plan.fw_known) {
-        snprintf(st->warn, sizeof(st->warn), "CPS-2: the QSound program in this .rom is not the known dl-1425.bin: sound may be wrong");
-    }
-    printf("[cps2] %s: %u KB in %u ms; Z80 +%X, QSound +%X, graphics +%X (%u MB), DSP program +%X %s\n", st->name, (unsigned)(plan.payload >> 10), (unsigned)ms,
-           (unsigned)plan.snd_off, (unsigned)plan.qsnd_off, (unsigned)plan.gfx_off, (unsigned)(plan.gfx_len >> 20), (unsigned)plan.fw_off, plan.fw_known ? "(dl-1425.bin)" : "(CRC unknown)");
+    printf("[cps2] %s: %u KB in %u ms; Z80 +%X, QSound +%X, graphics +%X (%u MB), DSP program +%X (sum %04X)\n", st->name, (unsigned)(plan.payload >> 10), (unsigned)ms,
+           (unsigned)plan.snd_off, (unsigned)plan.qsnd_off, (unsigned)plan.gfx_off, (unsigned)(plan.gfx_len >> 20), (unsigned)plan.fw_off, (unsigned)plan.fw_sum);
     if (!wait_status(c, CPS_STATUS_PLL_LOCKED, 200) || !nv_load(c)) {
         snprintf(msg, msglen, "CPS-2 FATAL: the EEPROM of the core does not take its contents (status %02X)", (unsigned)c->io->rd(CPS_STATUS));
         c->program_loaded = false;

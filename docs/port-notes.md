@@ -41,6 +41,7 @@ samples, and 300 sprites. It runs the machine twice, on ideal memory and on our 
 Sprite limit: about 84 tiles of 16 pixels on one line (upstream at ideal memory about 104). More than that drops the last ones.
 
 The Vivado build of v0.3.6 fits and closes with WNS +0.078 ns. On the C64 Ultimate, `ssf2t` plays with sound (2026-12-23). No other game has been tried.
+v0.3.7 (host 0.3.7, output level doubled) closes with the same margin and plays the same, two players and saved settings included (2026-12-24).
 
 ## Size (open-source yosys, the same flow for both cores)
 | | LUT | block RAM tiles | DSP |

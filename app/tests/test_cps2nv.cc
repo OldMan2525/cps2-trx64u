@@ -61,7 +61,7 @@ int main()
     CHECK(!r.fs.has(SAV));
     r.ticks(10);
     CHECK(!r.fs.has(SAV));                                                          // nothing changed: no file
-    CHECK(r.c.notice_pending && strstr(r.c.notice, "not the known dl-1425.bin"));   // the synthetic DSP program: told once
+    CHECK(!r.c.notice_pending);                                                    // and no notice
     for (int i = 0; i < 128; i++) r.io.nv[i] = (uint8_t)i;                          // the game writes its defaults
     r.ticks(5);
     CHECK(r.fs.has(SAV)); CHECK_EQ(r.fs.files[SAV].size(), 128u); CHECK(!memcmp(r.fs.files[SAV].data(), r.io.nv, 128));

@@ -6,14 +6,14 @@ TRX64U-MultiCore), a `riscv32-unknown-elf-` toolchain image for the app, and abo
 The scripts expect these checkouts:
 
     git clone https://github.com/OldMan2525/cps2-trx64u ~/cps2-plan
-    git clone -b v0.3.6 https://github.com/Jondalar/TRX64U-MultiCore ~/trx-cps2
+    git clone -b v0.3.7 https://github.com/Jondalar/TRX64U-MultiCore ~/trx-cps2
     UP_URL=https://github.com/jotego/jtcores.git EEPROM_URL=https://github.com/jotego/jteeprom.git bash ~/cps2-plan/scripts/s0.sh
 
 ## 1. The core into the MultiCore tree
 
     UP=https://github.com/Jondalar/TRX64U-MultiCore.git bash ~/cps2-plan/scripts/s9.sh all
 
-makes branch `cps2-core` from `v0.3.6`, vendors the machine with `patches/cps2-trx.patch` into `cores/cps2/rtl`, installs the glue,
+makes branch `cps2-0.3.7` from `v0.3.7`, vendors the machine with `patches/cps2-trx.patch` into `cores/cps2/rtl`, installs the glue,
 layer 2 and flat host copy, checks and lints, and commits.
 
 ## 2. The app's files

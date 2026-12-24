@@ -7,7 +7,7 @@ Where every third-party or derived part comes from and what was changed. State: 
 |---|---|
 | https://github.com/jotego/jtcores (`cores/cps2`, `cores/cps1`, `cores/cps15`, `modules/jtframe`, submodules fx68k `1217ab8`, jtdsp16 `71fa564`) | `b25314ad8e978e13e678ecca1e1ed0467249e105` |
 | https://github.com/jotego/jteeprom | `72a28e36e3b4ea737e861eef662287f769fd1dc9` |
-| https://github.com/Jondalar/TRX64U-MultiCore (build environment) | tag `v0.3.6` (`5f0fa5c`) |
+| https://github.com/Jondalar/TRX64U-MultiCore (build environment) | tag `v0.3.7` (`d33b827`) |
 
 ## Changes to upstream
 `patches/cps2-trx.patch` (applied by `scripts/s1.sh` / `s9.sh` in the build tree, where it is also stored with checksums and a NOTICE). Each change is behind a define (`synth/defines`),

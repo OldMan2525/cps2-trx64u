@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# the core's app (cores/cps2/app of the TRX tree): install the files of this repository, check them, link the app with the SDK, pack the .cor. 
-# this repo is cloned there as ~/cps2-plan. The TRX tree is ~/trx-cps2 on branch cps2-core (S9 made it). Nothing here needs Vivado except what build_core.sh already did.
+# the core's app (cores/cps2/app of the TRX tree): install the files of this repository, check them, link the app with the SDK, pack the .cor. Runs on the VM (host `multicore`, user `rix`);
+# this repo is cloned there as ~/cps2-plan. The TRX tree is ~/trx-cps2 on branch cps2-0.3.7 (S9 made it). Nothing here needs Vivado except what build_core.sh already did.
 #   bash ~/cps2-plan/scripts/s10.sh install   gen_regs.py check, then app/{desc,sdk,ue2emu,gateware}.toml -> cores/cps2/app, app/lib/* + app/cps2_regs.h -> cores/cps2/app/lib, app/tests/* -> cores/cps2/app/tests
 #   bash ~/cps2-plan/scripts/s10.sh check     scripts/s10_check.sh all against the TRX tree: desc.toml compiles, the driver table, cps2.cc / cps2load.cc compile (host g++, base headers),
 #                                             the compiled-in descriptor equals the record, the native loader bench (needs g++ and python3 only, ~20 s)
@@ -8,15 +8,15 @@
 #                                             library table, sources found in the package), no RISC-V compiler needed
 #   bash ~/cps2-plan/scripts/s10.sh link      the real link in the build image (docker 1541u-build:latest, riscv32-unknown-elf-gcc): ~/cps2-app/cps2.app (+ .map, .elf, .desc.bin)
 #   bash ~/cps2-plan/scripts/s10.sh pack      tools/pack_large_cor.sh with the flat bitstream of build_core.sh cps2 and ~/cps2-app/cps2.app -> ~/cps2-cor/cps2.cor (refuses a bitstream older than the gateware)
-#   bash ~/cps2-plan/scripts/s10.sh commit    one commit of cores/cps2/app in the TRX tree (branch cps2-core)
+#   bash ~/cps2-plan/scripts/s10.sh commit    one commit of cores/cps2/app in the TRX tree (branch cps2-0.3.7)
 #   bash ~/cps2-plan/scripts/s10.sh all       install check nolink (then link / pack / commit by hand, see the printed commands)
 # Environment: TRX (default ~/trx-cps2), SDKDIR (default /srv/trx64-build/app-src/.dev-out/trxapps: where build_core.sh leaves trx64-sdk-*.tar.gz), APPOUT (default ~/cps2-app), COROUT (default ~/cps2-cor),
-# BIT (default /srv/trx64-build/cache/multicore/runs/local/large-cps2/cps2_mono.bit), BR (cps2-core).
+# BIT (default /srv/trx64-build/cache/multicore/runs/local/large-cps2/cps2_mono.bit), BR (cps2-0.3.7).
 # Idempotent: `install` rewrites exactly the files it owns. No ROM, no .rom, no MRA data is read or written.
 set -euo pipefail
 PLAN=${PLAN:-$(cd "$(dirname "$0")/.." && pwd)}
 TRX=${TRX:-$HOME/trx-cps2}
-BR=${BR:-cps2-core}
+BR=${BR:-cps2-0.3.7}
 SDKDIR=${SDKDIR:-/srv/trx64-build/app-src/.dev-out/trxapps}
 APPOUT=${APPOUT:-$HOME/cps2-app}
 COROUT=${COROUT:-$HOME/cps2-cor}

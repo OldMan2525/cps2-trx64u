@@ -1,5 +1,5 @@
 // The CPS-2's sound into the host's audio: the QSound DSP's stereo output (signed 16 bit, a new pair every 24 kHz) times an unsigned 4.4 gain (0x10 = 1.0, register AUD_GAIN), saturated, averaged over
-// 1000 clk48 (one 48 kHz sample), scaled by 128 into the host's 24 bit signed word, handed to mclk by a toggle. `mute` (held / reset) makes the next samples exactly 0.
+// 1000 clk48 (one 48 kHz sample), scaled by 256 (full level = the host's full 24 bit range; v0.3.6 had 128, too quiet), handed to mclk by a toggle. `mute` (held / reset) makes the next samples exactly 0.
 // Derived from cps_audio.v of OldMan2525/cps1-trx64u (YM2151 + OKI mixer there), which is after cores/neogeo/trx/neo_audio.v of TRX64U-MultiCore v0.3.6 (Alex/Jondalar).
 `timescale 1ns / 1ps
 module cps_audio (
@@ -37,8 +37,8 @@ module cps_audio (
     reg signed [25:0] acc_l = 26'sd0, acc_r = 26'sd0;
     wire signed [25:0] acc_nl = acc_l + {{10{m_l[15]}}, m_l};
     wire signed [25:0] acc_nr = acc_r + {{10{m_r[15]}}, m_r};
-    localparam signed [14:0] K = 15'sd8389;
-    reg signed [40:0] prod_l = 41'sd0, prod_r = 41'sd0;
+    localparam signed [15:0] K = 16'sd16777;                 // 256 * 65536 / 1000, rounded down: 1000 x -32768 stays inside 24 bit
+    reg signed [41:0] prod_l = 42'sd0, prod_r = 42'sd0;
     reg               fin = 1'b0;
     reg signed [23:0] sl = 24'sd0, sr = 24'sd0;
     reg               tgl = 1'b0;

@@ -20,8 +20,7 @@
 #define CPS_FB_STRIDE_B 0x00040000u
 #define CPS_W_ROM       0x00200000u     // rom_base: payload byte 0
 #define CPS_ROM_MAX     0x02D00000u     // 45 MB: ends at the CPU's write limit (the largest set is 44.3 MB)
-#define CPS_FW_BYTES    0x2000u         // dl-1425.bin
-#define CPS_FW_CRC      0xD6CF5EF5u     // of the known dump
+#define CPS_FW_BYTES    0x2000u         // the first 8 KB of dl-1425.bin: the dump has 24 KB, the MRA takes 0x2000 (so MAME's CRC of the file does not fit this piece)
 
 struct CpsPlan {
     uint8_t hdr[64];                    // the file's header, byte for byte
@@ -32,7 +31,6 @@ struct CpsPlan {
     uint32_t scr_off;                   // the scroll layers' graphics: 8 MB behind gfx_off, or gfx_off itself for a game with 8 MB or less
     // filled by cps_load
     uint16_t fw_sum;                    // 16 bit sum of the DSP program's bytes: the core sums what it copied (register FW_SUM)
-    bool fw_known;                      // the CRC is dl-1425.bin's
 };
 
 // The header of a file of `file_size` bytes against what this core can run. 0, or a reason in msg.

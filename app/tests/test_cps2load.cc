@@ -88,7 +88,7 @@ int main()
         if (rc) printf("  %s\n", msg);
         CHECK_EQ(pl.payload, rom.size() - 64); CHECK_EQ(pl.rom_base, 0x01200000u);
         CHECK_EQ(pl.snd_off, 3584u << 10); CHECK_EQ(pl.qsnd_off, 3840u << 10); CHECK_EQ(pl.gfx_off, 7936u << 10); CHECK_EQ(pl.gfx_len, 16u << 20);
-        CHECK_EQ(pl.scr_off, pl.gfx_off + 0x800000u); CHECK_EQ(pl.fw_off, pl.gfx_off + (16u << 20)); CHECK(!pl.fw_known);
+        CHECK_EQ(pl.scr_off, pl.gfx_off + 0x800000u); CHECK_EQ(pl.fw_off, pl.gfx_off + (16u << 20));
         uint32_t sum = 0;
         for (uint32_t i = 0; i < CPS_FW_BYTES; i++) sum += rom[64 + pl.fw_off + i];
         CHECK_EQ(pl.fw_sum, (uint16_t)sum);

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # S1 (vendoring): copy the jtcps2 machine's sources, unchanged, from ~/jtcores into the TRX tree, write NOTICE + SHA256SUMS and the build's file list.
-# This repository is cloned as ~/cps2-plan. Modelled on tools/vendor_neogeo.sh and cores/neogeo/rtl/{NOTICE,SHA256SUMS}
+# Runs on the VM (host `multicore`, user `rix`); this repo is cloned there as ~/cps2-plan. Modelled on tools/vendor_neogeo.sh and cores/neogeo/rtl/{NOTICE,SHA256SUMS}
 # of MultiCore v0.3.6 (Alex / Jondalar).
 #   bash ~/cps2-plan/scripts/s1.sh dry      print what every stage would do (no write anywhere, not even a mkdir); also checks that each source exists
 #   bash ~/cps2-plan/scripts/s1.sh vendor   copy the files of synth/files.f (+ the extras below) into $TRX/cores/cps2/rtl/<module>/..., the hand-written generated files into rtl/gen/

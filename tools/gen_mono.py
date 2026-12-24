@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""makes cores/cps2/mono (the flat host copy + the build recipe + core.toml of the CPS-2 large core) out of cores/snes/mono of the TRX tree (MultiCore v0.3.6):
+"""makes cores/cps2/mono (the flat host copy + the build recipe + core.toml of the CPS-2 large core) out of cores/snes/mono of the TRX tree (MultiCore v0.3.7):
 the host copy with the hdmi_out frame-buffer scan-out and `av_v60` (the large-core video path of notes/large-core-60hz-menu-recipe.md), renamed, with the recipe's fixes.
 The Neo Geo's copy (the base up to S11) does not work on the A/V (analogue) port (user, 2026-12-22): its av_rgb / hdmi_out / hdmi_timing differ from the other large cores'.
     python3 -I tools/gen_mono.py <TRX tree root> [--order N]
@@ -84,9 +84,9 @@ if not m or (1 << int(m.group(1))) < 48:
     die("host/av_rgb.v: AW does not hold the CPS-2's 48 words a line (384 pixels, 8 per 128 bit word)")
 f = os.path.join(hd, "FROM")
 t = open(f).read()
-t += ("\nCPS-2 core (S9, S14 2026-12-22): this directory is the SNES's copy (cores/snes/mono/host of MultiCore v0.3.6; hdmi_out frame-buffer scan-out + av_v60) made by tools/gen_mono.py of the\n"
+t += ("\nCPS-2 core (S9, S14 2026-12-22): this directory is the SNES's copy (cores/snes/mono/host of MultiCore v0.3.7; hdmi_out frame-buffer scan-out + av_v60) made by tools/gen_mono.py of the\n"
       "cps2-trx64u work repo (up to S11 it was the Neo Geo's, whose A/V port does not work). Differences: overlay.v's two $readmemh paths name cores/cps2/mono/host/mem; bootrom_pkg.vhd is\n"
-      "host/bootrom_core_pkg.vhd of v0.3.6 (git blob 886c4cff07; the template carries the fast-start ROM, blob fbd3547c: the host's FTST wait hangs Core program = Flash,\n"
+      "host/bootrom_core_pkg.vhd of v0.3.7 (git blob 886c4cff07; the template carries the fast-start ROM, blob fbd3547c: the host's FTST wait hangs Core program = Flash,\n"
       "notes/large-core-60hz-menu-recipe.md). pins.xdc keeps CONFIG_MODE SPIx1 + CONFIGRATE 16, top.v has no trng (both verified). Nothing else differs from the SNES's copy.\n")
 open(f, "w").write(t)
 
@@ -212,11 +212,11 @@ open(os.path.join(dst, "core.toml"), "w").write(
 id           = "cps2"
 name         = "Capcom CPS-2"
 short        = "CPS2"
-version      = "0.3.6"
+version      = "0.3.7"
 app          = "blueprint"     # the generic core application, as the Neo Geo's; the CPS-2's record is cps2_desc, its own app cores/cps2/app
 delivery     = "cfw"           # no partial, no .cor: ci/bitstream_mono.sh builds the full bitstream, tools/pack_cfw_mc.sh makes cps2.cfw
-order        = %d              # free: v0.3.6's cores use 2..20 (neogeo 16, pet 18, ddt_mandel 20), OldMan2525's cores coleco 22, defender 24, cpm 25, x16 26, atarist 90, macse 91, cps1 92
-experimental = true            # not run on a board yet (2026-12-23): simulation only
+order        = %d              # free: v0.3.7's cores use 2..20 (neogeo 16, pet 18, ddt_mandel 20), OldMan2525's cores coleco 22, defender 24, cpm 25, x16 26, atarist 90, macse 91, cps1 92
+experimental = true            # tested with one game (ssf2t, v0.3.6)
 # All of cores/cps2 (the flat build's own key, ci/lib.sh mono_key, leaves sim/ and mono/reports/ out again; mono/host/ is the core's copy of the host files) and the files the build reads in place.
 # host/ is no part of the key (T164 3a Q1, "Copies instead.").
 sources      = ["cores/cps2", ":(exclude)cores/cps2/sim", "cores/common"]

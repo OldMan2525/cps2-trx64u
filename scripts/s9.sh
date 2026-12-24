@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# install the CPS-2 core into the TRX tree (MultiCore v0.3.6): branch, vendored machine, our glue, layer 2, the flat host copy, descriptor, timing; checks; commit. 
+# install the CPS-2 core into the TRX tree (MultiCore v0.3.7): branch, vendored machine, our glue, layer 2, the flat host copy, descriptor, timing; checks; commit. Runs on the VM (host `multicore`, user `rix`);
 # this repo is cloned there as ~/cps2-plan. Modelled on the atarist work repo's s18.sh / s10.sh. Nothing here needs Vivado.
-#   bash ~/cps2-plan/scripts/s9.sh branch    in $TRX: branch cps2-core from the tag v0.3.6 (fetched when missing); refuses a dirty tree
+#   bash ~/cps2-plan/scripts/s9.sh branch    in $TRX: branch cps2-0.3.7 from the tag v0.3.7 (fetched when missing); refuses a dirty tree
 #   bash ~/cps2-plan/scripts/s9.sh vendor    scripts/s1.sh all: the jtcps2 sources + NOTICE + SHA256SUMS + rtl/files.tcl + the glue into cores/cps2/{rtl,trx}
 #   bash ~/cps2-plan/scripts/s9.sh install   rtl/cps_*.v -> cores/cps2/trx, cps_timing.tcl + cps_mem_timing.tcl -> cores/cps2, tools/gen_layer2.py -> cores/cps2/layer2_cps2.v,
 #                                            tools/gen_mono.py -> cores/cps2/mono (host copy of the SNES's, build_mono.tcl, build.sh, core.toml)
 #   bash ~/cps2-plan/scripts/s9.sh check     ports of layer2_cps2 (identical to layer2_neogeo, every output driven once, host top.v connects all), check_layer2_pins.py, core_toml.py --check,
 #                                            file lists exist, boot ROM blob, pins, no game data, Verilator lint of layer2_cps2 with the whole machine from the vendored tree
-#   bash ~/cps2-plan/scripts/s9.sh commit    git add cores/cps2 + one commit on cps2-core (build_core.sh builds only committed state)
+#   bash ~/cps2-plan/scripts/s9.sh commit    git add cores/cps2 + one commit on cps2-0.3.7 (build_core.sh builds only committed state)
 #   bash ~/cps2-plan/scripts/s9.sh all       branch vendor install check commit, then prints the build commands
-# Environment: TRX (default ~/trx-cps2), JT (default ~/jtcores, jotego/jtcores b25314a), TAG (v0.3.6), BR (cps2-core), ORDER (core order, default 93), UP (where the tag is fetched from if it is missing),
+# Environment: TRX (default ~/trx-cps2), JT (default ~/jtcores, jotego/jtcores b25314a), TAG (v0.3.7), BR (cps2-0.3.7), ORDER (core order, default 93), UP (where the tag is fetched from if it is missing),
 # KEEP=1 (check: keep the lint directory). Idempotent: every stage can be run again; `install` rewrites what it owns (trx/cps_*.v, layer2_cps2.v, the two timing files, mono/), never rtl/ (S1) or app/.
 set -euo pipefail
 PLAN=${PLAN:-$(cd "$(dirname "$0")/.." && pwd)}
 TRX=${TRX:-$HOME/trx-cps2}
 JT=${JT:-$HOME/jtcores}
-TAG=${TAG:-v0.3.6}
-BR=${BR:-cps2-core}
+TAG=${TAG:-v0.3.7}
+BR=${BR:-cps2-0.3.7}
 ORDER=${ORDER:-93}
 UP=${UP:-git@github.com:Jondalar/TRX64U-MultiCore.git}
 D=$TRX/cores/cps2
@@ -183,7 +183,7 @@ stage_commit() {
   git add cores/cps2 ':!cores/cps2/app'          # the app is S10's own commit (scripts/s10.sh commit)
   if git diff --cached --quiet; then say "commit: nothing to commit"; else
     git commit -q -F - <<'MSG'
-cps2: Capcom CPS-2 core (jtcps2) on MultiCore v0.3.6: layer 2, glue, flat host copy, descriptor
+cps2: Capcom CPS-2 core (jtcps2) on MultiCore v0.3.7: layer 2, glue, flat host copy, descriptor
 
 cores/cps2: rtl/ (vendored jtcps2 + cps1/cps15 parts, jtframe/fx68k/jtdsp16/jteeprom/T80 unchanged, NOTICE, SHA256SUMS, files.tcl), trx/ (cps_core, cps_mem + caches, frame writer, audio, pads, registers, header replay, clocks),
 layer2_cps2.v (generated from layer2_neogeo.v), cps_timing.tcl + cps_mem_timing.tcl, mono/ (host copy of the Neo Geo's with the core boot ROM, build_mono.tcl, build.sh, core.toml: id cps2, experimental).
