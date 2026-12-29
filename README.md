@@ -5,7 +5,7 @@ The Capcom CP System II arcade board (Super Street Fighter II Turbo, Street Figh
 layers, up to 32 MB of sprite graphics. The machine is [jotego's jtcps2](https://github.com/jotego/jtcores) (`cores/cps2`). It is a large (flat) core: host and core are one bitstream.
 Credits: [CREDITS.md](CREDITS.md).
 
-**Status: experimental, core id `cps2`, release v0.3.7 for host 0.3.7. Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
+**Status: experimental, core id `cps2`, release v0.3.10 for host 0.3.10 (the machine of v0.3.7 with a new menu app; this build is not tested on hardware yet). Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
 far; other games should load, but have not been tried.**
 
 ## Make a .rom (you supply the game)

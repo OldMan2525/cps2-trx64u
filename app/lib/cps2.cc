@@ -412,8 +412,7 @@ static const MountSlots mount_slots = { 1, slot_names, slot_spec, slot_mount, sl
 // ---- menu --------------------------------------------------------------------------------------------------------------------
 static const OpBind run_bind[] = { B_FILE("path") };
 
-static const Task tasks[] = {
-    { "Reset",             "machine.cold_reset", 0, 0, true },
+static const Task tasks[] = {      // Reset and Restart Core are the base's (SDK 0.9.0, T366); their number stands in cps2_desc below
     { "Reload the game",   "cps2.reload",        0, 0, true },
     { "Erase game settings", "cps2.nv_erase",  0, 0, true },
     { "Save debug dump",   "cps2.debug_dump",    0, 0, false },
@@ -452,7 +451,7 @@ const CoreDesc cps2_desc = {
     1,
     0, 0,
     settings, 6,
-    tasks, 6,
+    tasks, 5,
     filetypes, 1,
     media, 1,
     // 384 x 224 at scale 3 is 1152 x 672, centred on 1920 x 1080; four frame buffers 256 KB apart at the DDR2 window's 1 MB

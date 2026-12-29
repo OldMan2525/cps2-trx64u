@@ -2,10 +2,11 @@
 # Fetches the upstream sources: jotego/jtcores at the pinned commit into ~/jtcores (shallow, sparse; + the submodules fx68k jtdsp16, + jteeprom), over SSH. A checkout made for the
 # CPS-1 core is extended by the two directories the CPS-2 needs. Runs on the VM (host `multicore`, user `rix`); this repo is cloned there as ~/cps2-plan.
 #   bash ~/cps2-plan/scripts/s0.sh
+# Environment: JT (checkout, default ~/jtcores), UP_URL, EEPROM_URL.
 # Idempotent: skips what is there. Never fetches a ROM.
 set -euo pipefail
 
-JT=~/jtcores
+JT=${JT:-$HOME/jtcores}
 UP_URL=${UP_URL:-git@github.com:jotego/jtcores.git}
 UP_SHA=b25314ad8e978e13e678ecca1e1ed0467249e105      # 2026-12-18
 EEPROM_URL=${EEPROM_URL:-git@github.com:jotego/jteeprom.git}
@@ -43,6 +44,9 @@ stage_fetch() {
   else
     echo "fetch: jteeprom"
     gitssh clone -q --depth 1 "$EEPROM_URL" "$JT/modules/jteeprom" || die "jteeprom clone failed"
+    if [ "$(git -C "$JT/modules/jteeprom" rev-parse HEAD)" != "$EEPROM_SHA" ]; then       # upstream moved on: take the pinned commit
+      gitssh -C "$JT/modules/jteeprom" fetch -q --depth 1 origin "$EEPROM_SHA" && git -C "$JT/modules/jteeprom" checkout -q FETCH_HEAD || die "jteeprom ${EEPROM_SHA:0:7} fetch failed"
+    fi
     got=$(git -C "$JT/modules/jteeprom" rev-parse HEAD)
     [ "$got" = "$EEPROM_SHA" ] || echo "WARN: jteeprom is at ${got:0:7}, S0 was written against ${EEPROM_SHA:0:7} (upstream moved; check synth/files.f still matches)"
   fi
