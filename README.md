@@ -5,8 +5,10 @@ The Capcom CP System II arcade board (Super Street Fighter II Turbo, Street Figh
 layers, up to 32 MB of sprite graphics. The machine is [jotego's jtcps2](https://github.com/jotego/jtcores) (`cores/cps2`). It is a large (flat) core: host and core are one bitstream.
 Credits: [CREDITS.md](CREDITS.md).
 
-**Status: experimental, core id `cps2`, release v0.3.10 for host 0.3.10 (the machine of v0.3.7 with a new menu app; this build is not tested on hardware yet). Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
+**Status: experimental, core id `cps2`, release v0.4.0 for host 0.4.0 (the machine of v0.3.7 with a new menu app). Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
 far; other games should load, but have not been tried.**
+
+Each release has two files: `cps2.cor` for the XC7A50T (C64 Ultimate) and `cps2_100T.cor` for the XC7A100T. The host refuses the other one; in the cores folder the name is `cps2.cor`. The XC7A100T file has not been tested on hardware yet.
 
 ## Make a .rom (you supply the game)
 No game data is included or distributed here. You need your own MAME-style ROM zip, `qsound.zip` (the QSound chip's program, `dl-1425.bin`) and the game's `.mra` file from jotego's

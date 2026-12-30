@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # the core's app (cores/cps2/app of the TRX tree): install the files of this repository, check them, commit them. Runs on the VM (host `multicore`, user `rix`);
-# this repo is cloned there as ~/cps2-plan. The TRX tree is ~/trx-cps2-0310 on branch cps2-0.3.10 (S9 made it). Nothing here needs Vivado except what build_core.sh already did.
+# this repo is cloned there as ~/cps2-plan. The TRX tree is ~/trx-cps2-040 on branch cps2-0.4.0 (S9 made it). Nothing here needs Vivado except what build_core.sh already did.
 #   bash ~/cps2-plan/scripts/s10.sh install   gen_regs.py check, then app/{desc,sdk,ue2emu,gateware}.toml -> cores/cps2/app, app/lib/* + app/cps2_regs.h -> cores/cps2/app/lib, app/tests/* -> cores/cps2/app/tests
 #   bash ~/cps2-plan/scripts/s10.sh check     scripts/s10_check.sh all against the TRX tree: desc.toml compiles, the driver table, cps2.cc / cps2load.cc compile (host g++, base headers),
 #                                             the compiled-in descriptor equals the record, the native loader bench (needs g++ and python3 only, ~20 s)
-#   bash ~/cps2-plan/scripts/s10.sh commit    one commit of cores/cps2/app in the TRX tree (branch cps2-0.3.10)
-# The link against the SDK package and the packing of the .cor are scripts/v0310.sh pack.
-# Environment: TRX (default ~/trx-cps2-0310), BR (cps2-0.3.10).
+#   bash ~/cps2-plan/scripts/s10.sh commit    one commit of cores/cps2/app in the TRX tree (branch cps2-0.4.0)
+# The link against the SDK package and the packing of the .cor are scripts/v0400.sh pack.
+# Environment: TRX (default ~/trx-cps2-040), BR (cps2-0.4.0).
 # Idempotent: `install` rewrites exactly the files it owns. No ROM, no .rom, no MRA data is read or written.
 set -euo pipefail
 PLAN=${PLAN:-$(cd "$(dirname "$0")/.." && pwd)}
-TRX=${TRX:-$HOME/trx-cps2-0310}
-BR=${BR:-cps2-0.3.10}
+TRX=${TRX:-$HOME/trx-cps2-040}
+BR=${BR:-cps2-0.4.0}
 D=$TRX/cores/cps2
 A=$D/app
 fatal() { echo "FATAL: $*"; exit 1; }
