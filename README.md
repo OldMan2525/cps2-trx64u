@@ -8,7 +8,7 @@ Credits: [CREDITS.md](CREDITS.md).
 **Status: experimental, core id `cps2`, release v0.4.0 for host 0.4.0 (the machine of v0.3.7 with a new menu app). Super Street Fighter II Turbo plays on the C64 Ultimate with sound, music and voices, also with two players. It is the only game tested so
 far; other games should load, but have not been tried.**
 
-Each release has two files: `cps2.cor` for the XC7A50T (C64 Ultimate) and `cps2_100T.cor` for the XC7A100T. The host refuses the other one; in the cores folder the name is `cps2.cor`. The XC7A100T file has not been tested on hardware yet.
+Each release has two files: `cps2.cor` for the XC7A50T (C64 Ultimate) and `cps2_100T.cor` for the XC7A100T. The host refuses the other one; in the cores folder the name is `cps2.cor`. The XC7A100T file runs on real hardware too (2026-12-31), the same as the other one.
 
 ## Make a .rom (you supply the game)
 No game data is included or distributed here. You need your own MAME-style ROM zip, `qsound.zip` (the QSound chip's program, `dl-1425.bin`) and the game's `.mra` file from jotego's
